@@ -1690,9 +1690,9 @@ export function DocenciaCursos() {
   };
 
   // Conversión de inputs numéricos
-  const registrarNumero = (campo: keyof DocenciaCursosForm) => ({
+  const registrarNumero = (_campo: keyof DocenciaCursosForm) => ({
     setValueAs: (value: string) =>
-      value === "" ? null : Number(value),
+    value === "" ? null : Number(value),
   });
 
   return (
