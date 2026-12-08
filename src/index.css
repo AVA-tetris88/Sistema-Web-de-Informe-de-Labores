@@ -1,86 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #233b57;
+  background: #f1f5f9;
+  color-scheme: light;
+  font-size: 16px;
+  line-height: 1.55;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --navy: #102b4e;
+  --blue: #2563eb;
+  --line: #dbe5ef;
+  --shadow: 0 8px 28px #102b4e0b;
+}
+body { margin: 0; min-width: 320px; }
+#root { min-height: 100vh; }
+h1,h2,h3 { color: var(--navy); line-height: 1.25; letter-spacing: -.025em; font-weight: 700; }
+h1 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+h2 { font-size: 1.35rem; }
+label { display: block; font-size: .875rem; font-weight: 600; color: #334e6b; margin-bottom: .25rem; }
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  background: white; color: #203a56; border: 1px solid #cbd9e7; border-radius: 9px;
+  padding: .65rem .85rem; min-height: 44px; max-width: 100%; font-size: .95rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:not([type=checkbox]):not([type=radio]), textarea { width: 100%; }
+select { cursor: pointer; }
+textarea { min-height: 100px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #8293a8; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px #2563eb20; }
+input:disabled, select:disabled, textarea:disabled, input[readonly] { background: #edf2f7; color: #64748b; }
+input[type=checkbox], input[type=radio] { accent-color: var(--blue); }
+button { border-radius: 9px; font-weight: 600; cursor: pointer; transition: background-color .16s, box-shadow .16s, transform .16s; }
+button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+button:not(:disabled):active { transform: translateY(1px); }
+button.bg-blue-950, button.bg-green-700 { background: var(--blue); color: white; }
+button.bg-blue-950:hover:not(:disabled), button.bg-green-700:hover:not(:disabled) { background: #1d4ed8; }
+button.bg-red-700 { background: #b42338; }
+button.bg-red-700:hover:not(:disabled) { background: #921b2c; }
+[role=alert], [role=status] { border-radius: 9px; padding: .8rem 1rem; }
+[role=alert] { background: #fff1f2; color: #a61b32; border: 1px solid #fecdd3; }
+[role=status] { background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
+/* Acceso */
+#root:has(.siwil-login) { display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 12% 12%, #3675bb 0, transparent 55%), linear-gradient(135deg,#102b4e,#183e70); }
+.siwil-login { width: min(100%, 440px); background: white; padding: clamp(24px,5vw,44px); border-radius: 20px; box-shadow: 0 24px 80px #071a3e55; }
+.siwil-login::before { content: 'SIWIL'; display: block; width: fit-content; color: #1d4ed8; background: #eaf2ff; padding: 7px 14px; border-radius: 8px; font-weight: 800; letter-spacing: .15em; margin-bottom: 24px; }
+.siwil-login h2 { font-size: 1.85rem; margin-bottom: 26px; }
+.siwil-login form > div { margin-bottom: 20px !important; }
+.siwil-login button { width: 100%; background: var(--blue); color: white; padding: .8rem; margin-top: 8px; }
+.siwil-login button:hover:not(:disabled) { background: #1d4ed8; }
 
-body {
-  margin: 0;
-}
+/* Panel principal */
+.siwil-home { max-width: 1440px; margin: auto; padding: clamp(18px,4vw,48px); gap: 22px; }
+.siwil-home > section:first-child { align-items: center; justify-content: space-between; background: white; padding: 14px 20px; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.siwil-home > section:first-child::before { content: 'SIWIL'; color: var(--navy); font-size: 1.3rem; font-weight: 800; letter-spacing: .12em; }
+.siwil-home > section:first-child button { padding: 8px 12px; color: #334e6b; font-size: .875rem; }
+.siwil-home > section:first-child button:hover { background: #eaf2ff; }
+.siwil-home > h1 { margin: 12px 0 -12px; font-size: clamp(1.65rem,3vw,2.25rem); }
+.siwil-home > p { color: #526b86; }
+.siwil-home > .grid { gap: 16px; }
+.siwil-home > .grid > button, .siwil-home > button { background: white; color: var(--navy); border: 1px solid var(--line); border-radius: 14px; min-height: 112px; padding: 20px; text-align: left; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); }
+.siwil-home > .grid > button::before, .siwil-home > button::before { content: ''; flex: 0 0 38px; height: 38px; border-radius: 10px; background: #e8f1ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E") center no-repeat; }
+.siwil-home > .grid > button::after, .siwil-home > button::after { content: '›'; margin-left: auto; color: #2563eb; font-size: 1.5rem; }
+.siwil-home > .grid > button:hover, .siwil-home > button:hover { background: #f8fbff; border-color: #93b9ef; box-shadow: 0 8px 24px #2563eb15; transform: translateY(-2px); }
+.siwil-home > hr { margin-top: 12px; border-color: var(--line); }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-  text-align: center;
-}
+/* Espacio de trabajo */
+.siwil-workspace > aside, .siwil-workspace > section:first-child { flex: 0 0 248px; width: 248px; min-width: 0; background: var(--navy); color: #fff; padding: 26px 18px; border: 0; box-shadow: none; }
+.siwil-workspace > aside::before, .siwil-workspace > section:first-child::before { content: 'SIWIL'; display: block; font-weight: 800; letter-spacing: .14em; font-size: 1.45rem; padding: 0 10px 22px; border-bottom: 1px solid #ffffff25; margin-bottom: 20px; }
+.siwil-workspace > aside > h2, .siwil-workspace > section:first-child > h3 { color: #a9c6e7; text-align: left; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; padding: 0 10px; }
+.siwil-workspace > aside button, .siwil-workspace > section:first-child button { width: 100%; margin: 0; text-align: left; padding: 12px 14px; background: #ffffff0c; color: #eaf2ff; border: 1px solid #ffffff12; white-space: normal; }
+.siwil-workspace > aside button:hover, .siwil-workspace > section:first-child button:hover { background: #ffffff20; }
+.siwil-workspace > section:first-child button.bg-blue-700 { background: #2563eb; color: white; border-color: #6094f5; }
+.siwil-workspace > main, .siwil-workspace > section:nth-child(2) { flex: 1; width: auto; min-width: 0; padding: clamp(20px,3vw,44px); }
+.siwil-workspace > section:nth-child(2) > div:first-child:has(#tipoActividad) { max-width: none; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+.siwil-workspace #tipoActividad { max-width: 540px; }
+.siwil-workspace > section:nth-child(2) > div:first-child:has(#tipoActividad) h2 { margin: 18px 0 0; font-size: 1.45rem; }
+.siwil-workspace > main > h1 { font-size: 1.9rem; }
+.siwil-workspace > main > .grid > div { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); border-top: 3px solid #2563eb; }
+.siwil-workspace > main > .grid > div > p:last-child { color: var(--navy); margin-top: 8px; }
+.siwil-workspace form:not(dialog form) { background: white; border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px,3vw,30px); box-shadow: var(--shadow); max-width: 850px; }
+.siwil-workspace form fieldset { gap: 20px; }
+.siwil-workspace form button[type=submit] { margin-top: 10px; padding: 12px 22px; }
+.siwil-workspace .border.bg-gray-50 { background: white; border-color: var(--line); border-radius: 14px; box-shadow: var(--shadow); }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* Tablas y ventanas */
+.overflow-x-auto:has(table) { background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+table { font-size: .875rem; border-collapse: separate; border-spacing: 0; background: white; }
+thead.bg-blue-950, thead { background: var(--navy); color: white; }
+th { font-weight: 600; text-align: left; padding: 13px 15px; border-color: #ffffff20 !important; }
+td { padding: 12px 15px; border-color: #e5edf5 !important; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #edf5ff; }
+table button { font-size: .8rem; }
+dialog { background: white; color: #233b57; border-radius: 16px !important; box-shadow: 0 24px 80px #102b4e55 !important; }
+dialog::backdrop { background: #102b4e88; backdrop-filter: blur(3px); }
+dialog > div > div:first-child { background: var(--navy); }
+dialog > div > div:first-child h2 { color: white; }
+dialog > div > div:first-child button { color: white; padding: 0 10px; }
+dialog form { max-width: none; }
+@media (max-width: 760px) {
+  .siwil-workspace { flex-direction: column; }
+  .siwil-workspace > aside, .siwil-workspace > section:first-child { flex: none; width: 100%; padding: 16px; }
+  .siwil-workspace > aside::before, .siwil-workspace > section:first-child::before { margin-bottom: 10px; padding-bottom: 10px; }
+  .siwil-workspace > section:first-child > div { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .siwil-workspace > section:first-child button { flex: 1 1 135px; text-align: center; }
+  .siwil-workspace > main, .siwil-workspace > section:nth-child(2) { width: 100%; padding: 16px; }
+  .siwil-home > .grid > button { min-height: 84px; }
+  dialog > div > div { padding: 16px; }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
-inputForm {
-  max-width: 10rem;
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

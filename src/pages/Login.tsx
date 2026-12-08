@@ -40,7 +40,7 @@ export default function Login() {
     };
 
     return (
-        <div style={{ maxWidth: '400px', margin: '2rem auto' }}>
+        <div className="siwil-login">
         <h2>Iniciar Sesión</h2>
 
         {authError && (

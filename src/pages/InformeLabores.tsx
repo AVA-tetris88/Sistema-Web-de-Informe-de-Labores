@@ -120,7 +120,7 @@ export default function InformeLabores() {
 
   }, []);
   return (
-    <div className="flex min-h-screen w-full">
+    <div className="siwil-workspace flex min-h-screen w-full">
 
       {/* Panel de control */}
       <section className="w-1/5 bg-amber-100 border-r border-gray-200 shadow-[6px_0_15px_-3px_rgba(0,0,0,0.1)] z-10 p-4">

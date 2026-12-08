@@ -204,7 +204,7 @@ export default function GestionUsuarios() {
 
   return (
 
-    <div className="flex min-h-screen">
+    <div className="siwil-workspace flex min-h-screen">
 
       {/* Panel lateral */}
 

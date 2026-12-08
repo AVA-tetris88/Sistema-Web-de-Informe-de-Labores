@@ -159,7 +159,7 @@ export default function Inicio() {
 
   return (
 
-    <div className="p-8 flex flex-col gap-6">
+    <div className="siwil-home p-8 flex flex-col gap-6">
 
       <section className="flex justify-end">
 
